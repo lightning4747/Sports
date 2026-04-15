@@ -1,0 +1,33 @@
+# Dependency directories
+node_modules/
+jspm_packages/
+
+# Environment variables (Critical)
+.env
+.env.production
+.env.development
+.env.local
+.env.*.local
+
+# NestJS build output
+dist/
+artifacts/
+
+# TypeScript and Build logs
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# IDEs and Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Docker (if applicable)
+.dockerignore
