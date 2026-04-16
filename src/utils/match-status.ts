@@ -6,7 +6,7 @@ export const getMatchStatus: GetMatchStatusFn = (startTime : any, endTime : any,
     const end = new Date(endTime);
 
     if (Number.isNaN(start.getTime()) || Number.isNaN(end.getTime())) {
-        return null;
+        return MATCH_STATUS.SCHEDULED as MatchStatus;
     }
 
     if (now < start) {

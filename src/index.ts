@@ -1,7 +1,6 @@
 import express from 'express';
-import { eq } from 'drizzle-orm';
-import { db, pool } from './db/db';
-import { matchRouter } from './routes/matches';
+import { db, pool } from './db/db.js';
+import { matchRouter } from './routes/matches.js';
 
 const app = express();
 const PORT = 8000;
