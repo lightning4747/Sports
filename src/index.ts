@@ -1,16 +1,27 @@
+import http from 'http'
 import express from 'express';
 import { db, pool } from './db/db.js';
 import { matchRouter } from './routes/matches.js';
+import { attachSocket } from './ws/server.js';
 
 const app = express();
-const PORT = 8000;
+const PORT = Number(process.env.PORT) || 8000;
+const HOST = process.env.HOST || '0.0.0.0';
+const server = http.createServer(app);
 
 app.use(express.json());
 
 app.use('/matches', matchRouter);
 
-app.listen(PORT, () => {
+const { broadCastMatchCreated } = attachSocket(server);
+app.locals.broadCastMatchCreated = broadCastMatchCreated;
+
+
+server.listen(PORT, () => {
+  const baseUrl = HOST === '0.0.0.0' ? `http://localhost:${PORT}` : `http://${HOST}:${PORT}`
   console.log(`Server running on http://localhost:${PORT}`);
+
+  console.log(`Websocket is running on ${baseUrl.replace('http', 'ws')}/ws`)
 });
 
 process.on('SIGINT', async () => {
