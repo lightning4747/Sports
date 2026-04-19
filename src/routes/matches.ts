@@ -3,7 +3,6 @@ import { Router } from "express";
 import { createMatchSchema, listMatchesQuerySchema } from "../validation/matches.js";
 import { db } from '../db/db.js'
 import { matches } from '../db/schema.js'
-import { error } from 'node:console';
 import { desc } from 'drizzle-orm';
 
 export const matchRouter = Router();
