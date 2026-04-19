@@ -1,6 +1,7 @@
 import type { Server as HttpServer } from 'node:http';
 import { WebSocket, WebSocketServer } from 'ws';
 import type { Match } from '../types/matches.types.js';
+import { wsArcjet } from '../arcjet.js';
 
 type WsPayload = {
     type: string;
@@ -27,7 +28,27 @@ function broadcast(wss: WebSocketServer, payload: WsPayload): void {
 export function attachSocket(server: HttpServer) {
     const wss = new WebSocketServer({ server, path: '/ws', maxPayload: 1024 * 1024 });
 
-    wss.on('connection', (socket: ExtWebSocket) => {
+    wss.on('connection', (socket: ExtWebSocket, req) => {
+
+        if(wsArcjet) {
+            try {
+                const decision = await wsArcjet.protect(req);
+
+                if(decision.isDenied()) {
+                    const code = decision.reason.isRateLimit() ? 1013 : 1008;
+                    const reason = decision.reason.isRateLimit() ? "Rate limit exceeded" : "Access denied";
+
+                    socket.close();
+                    return;
+                }
+            }
+            catch(e) {
+                console.error('WS connection error', e);
+                socket.close(1011, 'Server security error');
+                return;
+            }
+        }
+
         socket.isAlive = true;
 
         socket.on('pong', () => {
