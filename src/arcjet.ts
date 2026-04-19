@@ -1,10 +1,8 @@
-import { Status } from './../node_modules/@connectrpc/connect/dist/cjs/protocol-grpc/gen/status_pb.d';
 import arcjet, { detectBot, shield, slidingWindow } from "@arcjet/node";
-import { ne } from "drizzle-orm";
-import { error } from 'node:console';
+
 
 const arcjetKey = process.env.ARCJET_KEY;
-const arcjetMode = process.env.ARCJECT_ENV === 'DRY_RUN' ? 'DRY_RUN': 'LIVE';
+const arcjetMode = process.env.ARCJET_MODE === 'DRY_RUN' ? 'DRY_RUN': 'LIVE';
 
 if(!arcjetKey) throw new Error('ARCJET_KEY is missing');
 
@@ -28,7 +26,7 @@ export const wsArcjet = arcjetKey ?
     ],
 }) : null;
 
-export const securityMiddleWare: any() {
+export const securityMiddleWare: any = () => {
     return async(req: any, res: any, next: any) => {
         if(!httpArcjet) return next();
 
@@ -37,14 +35,14 @@ export const securityMiddleWare: any() {
 
             if(decision.isDenied()) {
                 if(decision.reason.isRateLimit()) {
-                    return res.Status(429).json({ error : "Too many request"});
+                    return res.status(429).json({ error : "Too many request"});
                 }
-                return res.Status(403).json({ error : 'Forbidden'});
+                return res.status(403).json({ error : 'Forbidden'});
             } 
         }
 
         catch(e) {
-            res.Status(503).json({ error : 'Service Unavailable'});
+            res.status(503).json({ error : 'Service Unavailable'});
         }
 
         next();

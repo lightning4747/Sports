@@ -28,7 +28,7 @@ function broadcast(wss: WebSocketServer, payload: WsPayload): void {
 export function attachSocket(server: HttpServer) {
     const wss = new WebSocketServer({ server, path: '/ws', maxPayload: 1024 * 1024 });
 
-    wss.on('connection', (socket: ExtWebSocket, req) => {
+    wss.on('connection', async (socket: ExtWebSocket, req) => {
 
         if(wsArcjet) {
             try {
