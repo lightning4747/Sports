@@ -17,7 +17,7 @@ const { broadCastMatchCreated } = attachSocket(server);
 app.locals.broadCastMatchCreated = broadCastMatchCreated;
 
 
-server.listen(PORT, () => {
+server.listen(PORT, HOST, () => {
   const baseUrl = HOST === '0.0.0.0' ? `http://localhost:${PORT}` : `http://${HOST}:${PORT}`
   console.log(`Server running on http://localhost:${PORT}`);
 
