@@ -1,10 +1,46 @@
 import { Router } from 'express';
 import { db } from '../db/db.js';
 import { commentary } from '../db/schema.js';
+import { desc, eq } from 'drizzle-orm';
 import { matchIdParamSchema } from '../validation/matches.js';
-import { createCommentarySchema } from '../validation/commentary.js';
+import { createCommentarySchema, listCommentaryQuerySchema } from '../validation/commentary.js';
 
 export const commentaryRouter = Router({ mergeParams: true });
+const MAX_LIMIT = 100;
+
+commentaryRouter.get('/', async (req, res) => {
+  const parsedParams = matchIdParamSchema.safeParse(req.params);
+  if (!parsedParams.success) {
+    return res.status(400).json({
+      error: 'Invalid match id.',
+      details: parsedParams.error.issues,
+    });
+  }
+
+  const parsedQuery = listCommentaryQuerySchema.safeParse(req.query);
+  if (!parsedQuery.success) {
+    return res.status(400).json({
+      error: 'Invalid query.',
+      details: parsedQuery.error.issues,
+    });
+  }
+
+  const limit = Math.min(parsedQuery.data.limit ?? 100, MAX_LIMIT);
+
+  try {
+    const data = await db
+      .select()
+      .from(commentary)
+      .where(eq(commentary.matchId, parsedParams.data.id))
+      .orderBy(desc(commentary.createdAt))
+      .limit(limit);
+
+    return res.status(200).json({ data });
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({ error: 'Failed to list commentary.' });
+  }
+});
 
 commentaryRouter.post('/', async (req, res) => {
   const parsedParams = matchIdParamSchema.safeParse(req.params);
