@@ -24,8 +24,9 @@ app.get('/', (req,res)=> {
 app.use('/matches', matchRouter);
 app.use('/matches/:id/commentary', commentaryRouter);
 
-const { broadCastMatchCreated } = attachSocket(server);
+const { broadCastMatchCreated, broadcastCommentary } = attachSocket(server);
 app.locals.broadCastMatchCreated = broadCastMatchCreated;
+app.locals.broadcastCommentary = broadcastCommentary;
 
 
 server.listen(PORT, HOST, () => {
