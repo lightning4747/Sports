@@ -69,8 +69,8 @@ try {
       })
       .returning();
 
-    if (req.app.locals.broadCastMatchCreated) {
-        req.app.locals.broadCastMatchCreated(entry);
+    if (res.app.locals.broadcastCommentary) {
+        res.app.locals.broadcastCommentary(entry.matchId, entry);
     }
 
     return res.status(201).json({ data: entry });
