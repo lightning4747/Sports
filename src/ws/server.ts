@@ -38,7 +38,7 @@ export function attachSocket(server: HttpServer) {
                     const code = decision.reason.isRateLimit() ? 1013 : 1008;
                     const reason = decision.reason.isRateLimit() ? "Rate limit exceeded" : "Access denied";
 
-                    socket.close();
+                    socket.close(code, reason);
                     return;
                 }
             }
