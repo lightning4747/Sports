@@ -6,6 +6,7 @@ import { db, pool } from './db/db.js';
 import { matchRouter } from './routes/matches.js';
 import { attachSocket } from './ws/server.js';
 import { securityMiddleWare } from './arcjet.js';
+import { commentaryRouter } from './routes/commentary.js';
 
 const app = express();
 const PORT = Number(process.env.PORT) || 8000;
@@ -21,6 +22,7 @@ app.get('/', (req,res)=> {
 
 
 app.use('/matches', matchRouter);
+app.use('/matches/:id/commentary', commentaryRouter);
 
 const { broadCastMatchCreated } = attachSocket(server);
 app.locals.broadCastMatchCreated = broadCastMatchCreated;
