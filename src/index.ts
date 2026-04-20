@@ -1,3 +1,5 @@
+import dotenv from 'dotenv';
+dotenv.config();
 import http from 'http'
 import express from 'express';
 import { db, pool } from './db/db.js';
@@ -11,12 +13,12 @@ const HOST = process.env.HOST || '0.0.0.0';
 const server = http.createServer(app);
 
 app.use(express.json());
+app.use(securityMiddleWare());
 
 app.get('/', (req,res)=> {
   res.send("Server is running");
 })
 
-app.use(securityMiddleWare());
 
 app.use('/matches', matchRouter);
 
