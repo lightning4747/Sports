@@ -31,3 +31,7 @@ Thumbs.db
 
 # Docker (if applicable)
 .dockerignore
+
+# apm
+apminsightdata/*
+apminsightNode.json
